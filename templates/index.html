@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>National Academy — Result Maker</title>
+<link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='img/favicon.ico') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-badge">
+      <img src="{{ url_for('static', filename='img/logo.png') }}" alt="National Academy logo">
+    </div>
+    <div class="brand-text">
+      <div class="brand-title">NATIONAL ACADEMY</div>
+      <div class="brand-sub">Result Maker</div>
+    </div>
+  </div>
+  <div class="month-control">
+    <label for="monthPicker">Month</label>
+    <select id="monthPicker"></select>
+    <button id="downloadBatchBtn" class="btn btn-outline">⬇ Download Batch Report (.docx)</button>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs"></nav>
+
+<main>
+  <div class="toolbar">
+    <input type="text" id="studentSearch" placeholder="Search student...">
+    <button id="addStudentBtn" class="btn btn-primary">+ Add Student</button>
+  </div>
+  <div class="student-grid" id="studentGrid"></div>
+  <p class="empty-hint" id="emptyHint" hidden>No students yet in this batch. Click "Add Student" to build the roster.</p>
+</main>
+
+<!-- Student entry modal -->
+<div class="modal-overlay" id="studentModal" hidden>
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="modalStudentName">Student</h2>
+      <button class="modal-close" id="closeModal">&times;</button>
+    </div>
+
+    <div class="modal-body">
+      <section class="attendance-row">
+        <label>Attendance % for <span id="attMonthLabel"></span></label>
+        <input type="number" id="attendanceInput" min="0" max="100" step="0.1" placeholder="e.g. 94">
+        <button id="saveAttendanceBtn" class="btn btn-small">Save</button>
+      </section>
+
+      <h3>Entries this month</h3>
+      <table class="entries-table" id="entriesTable">
+        <thead>
+          <tr>
+            <th>Date</th><th>Topic</th><th>Type</th><th>Obtained</th><th>Out of</th><th>Remark / %ile</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="entriesTbody"></tbody>
+      </table>
+
+      <h3>Add new entry</h3>
+      <form id="entryForm" class="entry-form">
+        <div class="form-row">
+          <label>Date
+            <input type="date" id="entryDate" required>
+          </label>
+          <label>Topic
+            <input type="text" id="entryTopic" placeholder="e.g. Electrochemistry" required>
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label>Paper Type</label>
+          <div class="radio-group">
+            <label class="radio-pill"><input type="radio" name="paperType" value="theory" checked> Theory</label>
+            <label class="radio-pill"><input type="radio" name="paperType" value="entrance"> Entrance</label>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label>Marks Obtained
+            <input type="text" id="marksObtained" placeholder="e.g. 15 or AB" required>
+          </label>
+          <label id="outOfWrap">Out of
+            <input type="text" id="outOf" placeholder="e.g. 20">
+          </label>
+        </div>
+
+        <div class="form-row" id="remarkWrap">
+          <label>Remark
+            <input type="text" id="remarkInput" placeholder="PASS / FAIL / AB">
+          </label>
+        </div>
+
+        <div class="form-row" id="percentileWrap" hidden>
+          <label>%ile
+            <input type="text" id="percentileInput" placeholder="e.g. 92.5">
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-wide">Save Entry</button>
+        <p class="form-msg" id="formMsg"></p>
+      </form>
+
+      <div class="modal-actions">
+        <button id="downloadStudentBtn" class="btn btn-outline">⬇ Download this student's report (.docx)</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Add student modal -->
+<div class="modal-overlay" id="addStudentModal" hidden>
+  <div class="modal modal-small">
+    <div class="modal-header">
+      <h2>Add Student</h2>
+      <button class="modal-close" id="closeAddStudentModal">&times;</button>
+    </div>
+    <div class="modal-body">
+      <form id="addStudentForm">
+        <label>Student Name
+          <input type="text" id="newStudentName" required placeholder="Full name">
+        </label>
+        <button type="submit" class="btn btn-primary btn-wide">Add to Batch</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,313 @@
+:root {
+  --navy: #1f3a63;
+  --navy-dark: #16294a;
+  --navy-deep: #0d1b33;
+  --blue-accent: #3f6fb5;
+  --bg: #f4f6fa;
+  --card: #ffffff;
+  --border: #e1e6ee;
+  --text: #1b2431;
+  --text-muted: #64707f;
+  --pass: #1f7a4d;
+  --fail: #b3261e;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ---------- Top bar ---------- */
+.topbar {
+  background: linear-gradient(135deg, var(--navy-deep), var(--navy));
+  color: #fff;
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.brand { display: flex; align-items: center; gap: 12px; }
+
+.brand-badge {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: #fff;
+  display: flex; align-items: center; justify-content: center;
+  border: 2px solid #dbe5f1;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.brand-badge img {
+  width: 100%; height: 100%;
+  object-fit: contain;
+  padding: 3px;
+  box-sizing: border-box;
+}
+
+.brand-title { font-weight: 800; letter-spacing: 0.5px; font-size: 17px; }
+.brand-sub { font-size: 12px; color: #cdd9ec; letter-spacing: 1px; text-transform: uppercase; }
+
+.month-control { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.month-control label { font-size: 12px; color: #cdd9ec; }
+
+#monthPicker {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: none;
+  font-size: 14px;
+  background: #fff;
+  color: var(--text);
+}
+
+/* ---------- Tabs ---------- */
+.tabs {
+  display: flex;
+  gap: 4px;
+  background: var(--navy-dark);
+  padding: 0 20px;
+  overflow-x: auto;
+}
+
+.tab-btn {
+  background: transparent;
+  border: none;
+  color: #b9c7de;
+  padding: 14px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+  transition: 0.15s;
+}
+
+.tab-btn:hover { color: #fff; }
+
+.tab-btn.active {
+  color: #fff;
+  border-bottom-color: #ffb648;
+}
+
+/* ---------- Main ---------- */
+main { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; }
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+#studentSearch {
+  flex: 1;
+  min-width: 220px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.student-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.student-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  cursor: pointer;
+  transition: 0.15s;
+  position: relative;
+}
+
+.student-card:hover {
+  border-color: var(--blue-accent);
+  box-shadow: 0 4px 14px rgba(31, 58, 99, 0.1);
+  transform: translateY(-2px);
+}
+
+.student-card .initials {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: #e9eff8;
+  color: var(--navy);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.student-card .name { font-weight: 600; font-size: 14.5px; }
+.student-card .entry-count { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+.student-card .remove-btn {
+  position: absolute;
+  top: 10px; right: 10px;
+  background: none; border: none;
+  color: #c7cfdb;
+  font-size: 16px;
+  cursor: pointer;
+  line-height: 1;
+}
+.student-card .remove-btn:hover { color: var(--fail); }
+
+.empty-hint { color: var(--text-muted); text-align: center; margin-top: 40px; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.15s;
+}
+.btn-primary { background: var(--blue-accent); color: #fff; }
+.btn-primary:hover { background: var(--navy); }
+.btn-outline {
+  background: transparent;
+  border: 1px solid #cdd9ec;
+  color: #fff;
+}
+.btn-outline:hover { background: rgba(255,255,255,0.12); }
+.btn-small { padding: 7px 12px; font-size: 12.5px; background: var(--navy); color: #fff; }
+.btn-wide { width: 100%; margin-top: 6px; }
+
+/* ---------- Modal ---------- */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(13, 27, 51, 0.55);
+  display: flex; align-items: flex-start; justify-content: center;
+  padding: 40px 16px;
+  overflow-y: auto;
+  z-index: 100;
+}
+
+/* .modal-overlay's own `display: flex` (above) has the same specificity as
+   the browser's built-in [hidden]{display:none} rule, and author CSS always
+   wins that tie -- so without this override, setting `.hidden = true` in JS
+   silently fails to hide the modal. This rule out-specifies both. */
+.modal-overlay[hidden] {
+  display: none;
+}
+
+.modal {
+  background: #fff;
+  border-radius: 14px;
+  width: 100%;
+  max-width: 640px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+.modal-small { max-width: 420px; }
+
+.modal-header {
+  background: var(--navy);
+  color: #fff;
+  padding: 16px 22px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.modal-header h2 { margin: 0; font-size: 17px; }
+
+.modal-close {
+  background: none; border: none; color: #fff;
+  font-size: 22px; cursor: pointer; line-height: 1;
+}
+
+.modal-body { padding: 20px 22px 26px; max-height: 78vh; overflow-y: auto; }
+
+.attendance-row {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  background: #eef3fb;
+  border: 1px solid #dbe5f1;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 18px;
+}
+.attendance-row label { font-size: 13px; font-weight: 600; color: var(--navy); }
+.attendance-row input {
+  width: 90px; padding: 7px 8px; border-radius: 6px; border: 1px solid #c8d5e8;
+}
+
+h3 { font-size: 14px; color: var(--navy); margin: 18px 0 8px; }
+
+.entries-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  margin-bottom: 4px;
+}
+.entries-table th, .entries-table td {
+  border: 1px solid var(--border);
+  padding: 7px 8px;
+  text-align: left;
+}
+.entries-table th {
+  background: var(--navy);
+  color: #fff;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+.entries-table tr:nth-child(even) td { background: #f7f9fc; }
+.entries-table .del-entry-btn {
+  background: none; border: none; color: #b3261e; cursor: pointer; font-size: 14px;
+}
+.no-entries-row td { text-align: center; color: var(--text-muted); padding: 14px; }
+
+.entry-form { margin-top: 6px; }
+.form-row { display: flex; gap: 14px; margin-bottom: 12px; flex-wrap: wrap; }
+.form-row label { flex: 1; min-width: 140px; font-size: 12.5px; font-weight: 600; color: #3a4657; display: flex; flex-direction: column; gap: 5px; }
+.form-row input[type=text], .form-row input[type=date] {
+  padding: 9px 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font-size: 13.5px;
+  font-weight: 400;
+}
+
+.radio-group { display: flex; gap: 10px; }
+.radio-pill {
+  border: 1px solid var(--border);
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  cursor: pointer;
+  display: flex; align-items: center; gap: 6px;
+  font-weight: 500 !important;
+}
+.radio-pill input { margin: 0; }
+
+.form-msg { font-size: 12.5px; margin-top: 8px; min-height: 16px; }
+.form-msg.error { color: var(--fail); }
+.form-msg.success { color: var(--pass); }
+
+.modal-actions { margin-top: 18px; border-top: 1px solid var(--border); padding-top: 16px; }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed;
+  bottom: 24px; left: 50%;
+  transform: translateX(-50%);
+  background: var(--navy-deep);
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+  z-index: 200;
+}
